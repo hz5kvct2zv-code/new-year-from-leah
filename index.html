@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071329">
+  <meta name="description" content="A little New Year magic, a wish from the heart, and a beautiful beginning to 2027. With love, Leah.">
+  <meta property="og:title" content="A New Year surprise from Leah">
+  <meta property="og:description" content="There is a little magic waiting for you. Open your New Year gift.">
+  <meta property="og:type" content="website">
+  <title>A New Year surprise from Leah</title>
+  <link rel="preload" href="assets/cormorant.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/cormorant-italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="experience" id="experience" data-stage="invitation">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="aurora aurora-one" aria-hidden="true"></div>
+    <div class="aurora aurora-two" aria-hidden="true"></div>
+    <canvas id="magic" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <span class="occasion">A NEW YEAR WISH</span>
+      <button type="button" id="sound" class="icon-button sound-control" aria-label="Turn music off" aria-pressed="true" title="Music on">
+        <svg class="sound-on" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="sound-off" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <section class="invitation" id="invitation" aria-labelledby="invitation-title">
+      <p class="from-line">A gift from <span data-from>Leah</span></p>
+      <h1 id="invitation-title">A little magic<br><em>for your new year.</em></h1>
+      <p class="invitation-to" id="invitation-to"></p>
+      <div class="fine-ornament" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+    </section>
+
+    <div class="gift-area" id="gift-area">
+      <div class="ground-glow" aria-hidden="true"></div>
+      <div class="pedestal" aria-hidden="true"></div>
+      <div class="wish-beam" aria-hidden="true"></div>
+      <button class="gift-button" id="open-gift" type="button" aria-label="Open your New Year gift">
+        <span class="gift-float" aria-hidden="true">
+          <span class="gift-3d">
+            <span class="gift-body">
+              <span class="face front"><span class="ribbon-v"></span><span class="ribbon-h"></span><span class="gift-label">WITH LOVE</span><span class="star-stamp">✦</span></span>
+              <span class="face right"><span class="ribbon-h"></span></span>
+              <span class="face left"><span class="ribbon-h"></span></span>
+              <span class="face back"></span>
+              <span class="face body-top"></span>
+            </span>
+            <span class="gift-lid">
+              <span class="lid-face lid-front"><span class="ribbon-v"></span></span>
+              <span class="lid-face lid-right"></span>
+              <span class="lid-face lid-left"></span>
+              <span class="lid-face lid-back"></span>
+              <span class="lid-face lid-top"><span class="ribbon-v"></span><span class="ribbon-h"></span></span>
+              <span class="bow"><span class="bow-loop bow-left"></span><span class="bow-loop bow-right"></span><span class="bow-knot"></span><span class="bow-tail tail-left"></span><span class="bow-tail tail-right"></span></span>
+            </span>
+          </span>
+        </span>
+        <span class="star-orbit" aria-hidden="true"><span class="wish-star">✦</span></span>
+      </button>
+    </div>
+
+    <div class="open-prompt" id="open-prompt"><span class="tap-ring" aria-hidden="true"></span><span>Touch the star. Make a wish.</span></div>
+    <p class="making-wish" id="making-wish" aria-live="polite"></p>
+
+    <section class="greeting" id="greeting" aria-labelledby="greeting-title" aria-hidden="true">
+      <div class="greeting-inner">
+        <p class="dedication" id="dedication">Especially for you</p>
+        <div class="fine-ornament" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+        <h2 id="greeting-title">Happy New Year</h2>
+        <div class="year" aria-label="2027">2027<span class="year-glint" aria-hidden="true"></span></div>
+        <p class="wish-copy">May this new year bring you<br><em>peace that stays,</em><br><em>joy that overflows,</em><br>and beautiful new beginnings.</p>
+        <div class="signature"><span class="with-love">With love,</span><span class="sender-name" data-from>Leah</span></div>
+      </div>
+    </section>
+
+    <footer class="controls" id="controls">
+      <button type="button" class="text-button" id="replay" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6a6.5 6.5 0 1 1-.3 7M4 2v4h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Replay</button>
+      <button type="button" class="text-button" id="personalize">Personalize</button>
+      <button type="button" class="text-button" id="share" hidden><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 12V2m-3 3 3-3 3 3M5 8H3v9h14V8h-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <dialog id="personalize-dialog" aria-labelledby="dialog-title">
+    <form id="personalize-form">
+      <div class="dialog-heading"><span class="dialog-star" aria-hidden="true">✦</span><button type="button" class="icon-button close-dialog" id="close-dialog" aria-label="Close personalization">×</button></div>
+      <h2 id="dialog-title">Make it personal.</h2>
+      <p class="dialog-intro">A name makes a wish feel even closer.</p>
+      <label for="recipient">For someone special</label>
+      <input id="recipient" name="to" maxlength="60" autocomplete="off" placeholder="Recipient’s name (optional)">
+      <label for="sender">With love from</label>
+      <input id="sender" name="from" maxlength="60" autocomplete="given-name" required value="Leah">
+      <button class="gold-button" type="submit">Preview your gift</button>
+      <button class="secondary-button" type="button" id="copy-link" hidden>Copy personalized link</button>
+      <p class="dialog-note" id="sharing-note">Your names appear throughout the gift.</p>
+    </form>
+  </dialog>
+  <noscript><div class="noscript-card"><h1>Happy New Year 2027</h1><p>May this new year bring you peace that stays, joy that overflows, and beautiful new beginnings.</p><p>With love, Leah</p></div></noscript>
+</body>
+</html>
